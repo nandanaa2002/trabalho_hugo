@@ -1,0 +1,67 @@
+agenda = {}
+
+def mostrar_menu():
+    print("\nAgenda Digital Escolar")
+    print("1 - Adicionar compromisso")
+    print("2 - Listar compromissos")
+    print("3 - Apagar compromisso")
+    print("4 - Sair")
+
+def adicionar_compromisso():
+    data = input("Digite a data (DD/MM/AAAA): ")
+    descricao = input("Digite a descrição do compromisso: ")
+    if data in agenda:
+        agenda[data].append(descricao)
+    else:
+        agenda[data] = [descricao]
+    print("Compromisso adicionado!")
+
+def listar_compromissos():
+    if not agenda:
+        print("Nenhum compromisso cadastrado.")
+        return
+    print("\nCompromissos:")
+    for data in sorted(agenda):
+        print(f"{data}:")
+        for i, compromisso in enumerate(agenda[data], 1):
+            print(f"  {i}. {compromisso}")
+
+def apagar_compromisso():
+    data = input("Digite a data do compromisso a apagar (DD/MM/AAAA): ")
+    if data in agenda:
+        listar_compromissos_data(data)
+        indice = int(input("Digite o número do compromisso que deseja apagar: "))
+        if 1 <= indice <= len(agenda[data]):
+            apagado = agenda[data].pop(indice - 1)
+            if not agenda[data]:
+                del agenda[data]
+            print(f"Compromisso '{apagado}' apagado.")
+        else:
+            print("Número inválido.")
+    else:
+        print("Data não encontrada.")
+
+def listar_compromissos_data(data):
+    if data in agenda:
+        print(f"\nCompromissos em {data}:")
+        for i, compromisso in enumerate(agenda[data], 1):
+            print(f"  {i}. {compromisso}")
+
+def main():
+    while True:
+        mostrar_menu()
+        opcao = input("Escolha uma opção: ")
+        if opcao == '1':
+            adicionar_compromisso()
+        elif opcao == '2':
+            listar_compromissos()
+        elif opcao == '3':
+            apagar_compromisso()
+        elif opcao == '4':
+            print("Saindo...")
+            break
+        else:
+            print("Opção inválida, tente novamente.")
+
+if __name__ == "__main__":
+    main()
